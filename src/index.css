@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0f172a;    /* Deep Tech Blue (Background) */
+  --color-brand-accent: #2563eb;  /* Primary Corporate Blue */
+  --color-brand-electric: #8b5cf6; /* Electric Purple Accent */
+  --color-brand-cyan: #22d3ee;    /* Minimal Cyan Highlight */
+  --color-brand-dark: #020617;    /* Ultra Dark Navy */
+  --color-brand-light: #f8fafc;
+  --color-brand-white: #ffffff;
+  
+  --font-sans: "Inter", "system-ui", "sans-serif";
+  --font-display: "Outfit", "sans-serif";
+}
+
+@layer base {
+  body {
+    @apply bg-brand-blue text-white font-sans antialiased;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/95 backdrop-blur-md border border-brand-blue/10;
+  }
+  
+  .glass-card {
+    @apply bg-white border border-brand-blue/10 hover:border-brand-blue/40 transition-all duration-300 shadow-sm hover:shadow-2xl;
+  }
+
+  .btn-primary {
+    @apply px-8 py-4 bg-brand-electric text-white rounded-none font-black uppercase tracking-[0.2em] text-[11px] hover:bg-brand-accent hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all duration-300 flex items-center gap-2 active:scale-95 border-b-4 border-brand-dark;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 border-2 border-brand-cyan text-brand-cyan rounded-none font-black uppercase tracking-[0.2em] text-[11px] hover:bg-brand-cyan hover:text-brand-blue transition-all duration-300 flex items-center gap-2 backdrop-blur-sm;
+  }
+
+  .section-padding {
+    @apply py-32 px-6 md:px-12 lg:px-24;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-white via-brand-electric to-brand-cyan;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+  }
+}
